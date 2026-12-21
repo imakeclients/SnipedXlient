@@ -1,2 +1,2 @@
 # SnipedXlient
-Minecraft Client 
+unfinished project -- would finish probably later 
