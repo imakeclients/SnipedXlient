@@ -6,17 +6,13 @@ set(CMAKE_CXX_STANDARD_REQUIRED ON)
 
 include(FetchContent)
 
-set(GH_HOST "https://github.com")
-
-# 1. Download ShadowHook source files directly (bypassing its internal CMake flags)
+# 1. Download ShadowHook without running its internal CMakeLists.txt
 FetchContent_Declare(
     shadowhook
-    URL "${GH_HOST}/bytedance/android-inline-hook/archive/refs/tags/v1.0.10.zip"
+    URL "https://github.com"
+    SOURCE_SUBDIR non_existent
 )
-FetchContent_GetProperties(shadowhook)
-if(NOT shadowhook_POPULATED)
-    FetchContent_Populate(shadowhook)
-endif()
+FetchContent_MakeAvailable(shadowhook)
 
 set(SH_CPP_DIR "${shadowhook_SOURCE_DIR}/shadowhook/src/main/cpp")
 file(GLOB SH_SOURCES
@@ -37,15 +33,12 @@ target_include_directories(shadowhook PUBLIC
 )
 target_compile_options(shadowhook PRIVATE -w -std=gnu11)
 
-# 2. Download Dear ImGui source files directly
+# 2. Download Dear ImGui
 FetchContent_Declare(
     imgui
-    URL "${GH_HOST}/ocornut/imgui/archive/refs/tags/v1.91.5.zip"
+    URL "https://github.com"
 )
-FetchContent_GetProperties(imgui)
-if(NOT imgui_POPULATED)
-    FetchContent_Populate(imgui)
-endif()
+FetchContent_MakeAvailable(imgui)
 
 add_library(imgui STATIC
     "${imgui_SOURCE_DIR}/imgui.cpp"
