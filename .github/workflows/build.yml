@@ -12,6 +12,16 @@ jobs:
       - name: Checkout SnipedXlient
         uses: actions/checkout@v4
 
+      - name: Download ShadowHook and ImGui
+        run: |
+          mkdir -p third_party
+          curl -L https://github.com -o sh.zip
+          unzip -q sh.zip -d third_party
+          mv third_party/android-inline-hook-1.0.10 third_party/shadowhook
+          curl -L https://github.com -o imgui.zip
+          unzip -q imgui.zip -d third_party
+          mv third_party/imgui-1.91.5 third_party/imgui
+
       - name: Set up Android NDK & CMake
         uses: nttld/setup-ndk@v1
         id: setup-ndk
