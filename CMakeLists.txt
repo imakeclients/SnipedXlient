@@ -15,6 +15,7 @@ FetchContent_Declare(
     SOURCE_SUBDIR shadowhook/src/main/cpp
 )
 FetchContent_MakeAvailable(shadowhook)
+target_compile_options(shadowhook PRIVATE -Wno-error)
 
 # 2. Fetch Dear ImGui (in-game overlay UI)
 FetchContent_Declare(
