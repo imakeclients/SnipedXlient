@@ -6,10 +6,16 @@ set(CMAKE_CXX_STANDARD_REQUIRED ON)
 
 include(FetchContent)
 
+set(SH_URL "https://github.com")
+string(APPEND SH_URL "/bytedance/android-inline-hook/archive/refs/tags/v1.0.10.zip")
+
+set(IMGUI_URL "https://github.com")
+string(APPEND IMGUI_URL "/ocornut/imgui/archive/refs/tags/v1.91.5.zip")
+
 # 1. Download ShadowHook without running its internal CMakeLists.txt
 FetchContent_Declare(
     shadowhook
-    URL "https://github.com"
+    URL "${SH_URL}"
     SOURCE_SUBDIR non_existent
 )
 FetchContent_MakeAvailable(shadowhook)
@@ -36,7 +42,7 @@ target_compile_options(shadowhook PRIVATE -w -std=gnu11)
 # 2. Download Dear ImGui
 FetchContent_Declare(
     imgui
-    URL "https://github.com"
+    URL "${IMGUI_URL}"
 )
 FetchContent_MakeAvailable(imgui)
 
