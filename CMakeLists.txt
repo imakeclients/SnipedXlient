@@ -8,33 +8,55 @@ include(FetchContent)
 
 set(GH_HOST "https://github.com")
 
-# 1. Fetch ShadowHook (Android arm64 inline hook library)
+# 1. Download ShadowHook source files directly (bypassing its internal CMake flags)
 FetchContent_Declare(
     shadowhook
     URL "${GH_HOST}/bytedance/android-inline-hook/archive/refs/tags/v1.0.10.zip"
-    SOURCE_SUBDIR shadowhook/src/main/cpp
 )
-FetchContent_MakeAvailable(shadowhook)
-target_compile_options(shadowhook PRIVATE -Wno-error)
+FetchContent_GetProperties(shadowhook)
+if(NOT shadowhook_POPULATED)
+    FetchContent_Populate(shadowhook)
+endif()
 
-# 2. Fetch Dear ImGui (in-game overlay UI)
+set(SH_CPP_DIR "${shadowhook_SOURCE_DIR}/shadowhook/src/main/cpp")
+file(GLOB SH_SOURCES
+    "${SH_CPP_DIR}/*.c"
+    "${SH_CPP_DIR}/arch/arm64/*.c"
+    "${SH_CPP_DIR}/common/*.c"
+    "${SH_CPP_DIR}/third_party/xdl/*.c"
+)
+
+add_library(shadowhook STATIC ${SH_SOURCES})
+target_include_directories(shadowhook PUBLIC
+    "${SH_CPP_DIR}/include"
+    PRIVATE
+    "${SH_CPP_DIR}"
+    "${SH_CPP_DIR}/arch/arm64"
+    "${SH_CPP_DIR}/common"
+    "${SH_CPP_DIR}/third_party/xdl"
+)
+target_compile_options(shadowhook PRIVATE -w -std=gnu11)
+
+# 2. Download Dear ImGui source files directly
 FetchContent_Declare(
     imgui
     URL "${GH_HOST}/ocornut/imgui/archive/refs/tags/v1.91.5.zip"
 )
-FetchContent_MakeAvailable(imgui)
+FetchContent_GetProperties(imgui)
+if(NOT imgui_POPULATED)
+    FetchContent_Populate(imgui)
+endif()
 
-# Build ImGui with OpenGL ES 3 backend
 add_library(imgui STATIC
-    ${imgui_SOURCE_DIR}/imgui.cpp
-    ${imgui_SOURCE_DIR}/imgui_draw.cpp
-    ${imgui_SOURCE_DIR}/imgui_tables.cpp
-    ${imgui_SOURCE_DIR}/imgui_widgets.cpp
-    ${imgui_SOURCE_DIR}/backends/imgui_impl_opengl3.cpp
+    "${imgui_SOURCE_DIR}/imgui.cpp"
+    "${imgui_SOURCE_DIR}/imgui_draw.cpp"
+    "${imgui_SOURCE_DIR}/imgui_tables.cpp"
+    "${imgui_SOURCE_DIR}/imgui_widgets.cpp"
+    "${imgui_SOURCE_DIR}/backends/imgui_impl_opengl3.cpp"
 )
 target_include_directories(imgui PUBLIC
-    ${imgui_SOURCE_DIR}
-    ${imgui_SOURCE_DIR}/backends
+    "${imgui_SOURCE_DIR}"
+    "${imgui_SOURCE_DIR}/backends"
 )
 target_compile_definitions(imgui PUBLIC IMGUI_IMPL_OPENGL_ES3)
 
