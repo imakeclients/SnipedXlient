@@ -11,9 +11,10 @@ set(DOBBY_GENERATE_SHARED OFF CACHE BOOL "" FORCE)
 set(DOBBY_DEBUG OFF CACHE BOOL "" FORCE)
 set(DOBBY_BUILD_EXAMPLE OFF CACHE BOOL "" FORCE)
 set(DOBBY_BUILD_TEST OFF CACHE BOOL "" FORCE)
+set(Plugin.Android.BionicLinkerRestriction OFF CACHE BOOL "" FORCE)
 FetchContent_Declare(
     dobby
-    GIT_REPOSITORY https://github.com
+    GIT_REPOSITORY https://github.com/jmpews/Dobby.git
     GIT_TAG        master
     GIT_SHALLOW    TRUE
 )
