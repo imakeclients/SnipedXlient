@@ -1,0 +1,34 @@
+name: Build SnipedXlient
+
+on:
+  push:
+    branches: [ main ]
+  workflow_dispatch:
+
+jobs:
+  build-android-native:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout SnipedXlient
+        uses: actions/checkout@v4
+
+      - name: Set up Android NDK & CMake
+        uses: nttld/setup-ndk@v1
+        id: setup-ndk
+        with:
+          ndk-version: r26d
+
+      - name: Configure & Build arm64-v8a
+        run: |
+          cmake -B build \
+            -DCMAKE_TOOLCHAIN_FILE=${{ steps.setup-ndk.outputs.ndk-path }}/build/cmake/android.toolchain.cmake \
+            -DANDROID_ABI=arm64-v8a \
+            -DANDROID_PLATFORM=android-24 \
+            -DCMAKE_BUILD_TYPE=Release
+          cmake --build build
+
+      - name: Upload libsnipedxlient.so
+        uses: actions/upload-artifact@v4
+        with:
+          name: SnipedXlient-arm64
+          path: build/libsnipedxlient.so
