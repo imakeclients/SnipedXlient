@@ -6,7 +6,9 @@ set(CMAKE_CXX_STANDARD_REQUIRED ON)
 
 include(FetchContent)
 
-# 1. Fetch Dobby via direct archive zip
+set(GH_HOST "https://github.com")
+
+# 1. Fetch Dobby (arm64 inline hooking framework)
 set(DOBBY_GENERATE_SHARED OFF CACHE BOOL "" FORCE)
 set(DOBBY_DEBUG OFF CACHE BOOL "" FORCE)
 set(DOBBY_BUILD_EXAMPLE OFF CACHE BOOL "" FORCE)
@@ -14,14 +16,14 @@ set(DOBBY_BUILD_TEST OFF CACHE BOOL "" FORCE)
 set(Plugin.Android.BionicLinkerRestriction OFF CACHE BOOL "" FORCE)
 FetchContent_Declare(
     dobby
-    URL https://github.com
+    URL "${GH_HOST}/jmpews/Dobby/archive/refs/heads/master.zip"
 )
 FetchContent_MakeAvailable(dobby)
 
-# 2. Fetch Dear ImGui via direct archive zip
+# 2. Fetch Dear ImGui (in-game overlay UI)
 FetchContent_Declare(
     imgui
-    URL https://github.com
+    URL "${GH_HOST}/ocornut/imgui/archive/refs/tags/v1.91.5.zip"
 )
 FetchContent_MakeAvailable(imgui)
 
@@ -48,8 +50,14 @@ find_library(log-lib log)
 find_library(egl-lib EGL)
 find_library(glesv3-lib GLESv3)
 
+if(TARGET dobby_static)
+    set(DOBBY_LIB dobby_static)
+else()
+    set(DOBBY_LIB dobby)
+endif()
+
 target_link_libraries(snipedxlient
-    dobby
+    ${DOBBY_LIB}
     imgui
     ${log-lib}
     ${egl-lib}
