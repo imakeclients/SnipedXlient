@@ -6,7 +6,7 @@ set(CMAKE_CXX_STANDARD_REQUIRED ON)
 
 include(FetchContent)
 
-# 1. Fetch Dobby (arm64 inline hooking framework)
+# 1. Fetch Dobby via direct archive zip
 set(DOBBY_GENERATE_SHARED OFF CACHE BOOL "" FORCE)
 set(DOBBY_DEBUG OFF CACHE BOOL "" FORCE)
 set(DOBBY_BUILD_EXAMPLE OFF CACHE BOOL "" FORCE)
@@ -14,18 +14,14 @@ set(DOBBY_BUILD_TEST OFF CACHE BOOL "" FORCE)
 set(Plugin.Android.BionicLinkerRestriction OFF CACHE BOOL "" FORCE)
 FetchContent_Declare(
     dobby
-    GIT_REPOSITORY https://github.com/jmpews/Dobby.git
-    GIT_TAG        master
-    GIT_SHALLOW    TRUE
+    URL https://github.com
 )
 FetchContent_MakeAvailable(dobby)
 
-# 2. Fetch Dear ImGui (in-game overlay UI)
+# 2. Fetch Dear ImGui via direct archive zip
 FetchContent_Declare(
     imgui
-    GIT_REPOSITORY https://github.com
-    GIT_TAG        v1.91.5
-    GIT_SHALLOW    TRUE
+    URL https://github.com
 )
 FetchContent_MakeAvailable(imgui)
 
